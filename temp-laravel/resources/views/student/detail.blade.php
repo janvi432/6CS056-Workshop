@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -7,6 +8,10 @@
 <body>
 
 <h1>Student Details</h1>
+
+@if(session('success'))
+    <p>{{ session('success') }}</p>
+@endif
 
 <p>
     <strong>ID:</strong>
@@ -42,7 +47,7 @@
     Edit Student
 </a>
 
-<br>
+<br><br>
 
 <a href="/students">
     Back to Students
