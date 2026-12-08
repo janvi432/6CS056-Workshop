@@ -3,7 +3,6 @@
 
 use App\Models\Student;
 use App\Models\Course;
-use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -114,16 +113,13 @@ Route::post('/courses', function (Request $request) {
     $validated = $request->validate([
         'name' => 'required|string|max:255',
         'description' => 'nullable|string',
-        'duration' => 'required|string|max:255',
+        'duration' => 'required|integer|min:1',
         'fee' => 'required|numeric|min:0',
         'difficulty' => 'required|in:Easy,Medium,Hard',
         'is_active' => 'required|boolean',
     ]);
 
-    // Compatibility with the shared database used by later workshops
-    $admin = User::where('role', 'admin')->firstOrFail();
-
-    $course = $admin->courses()->create($validated);
+    $course = Course::create($validated);
 
     return redirect()->route('courses.index')
         ->with('success', "Course {$course->name} created successfully!");
@@ -156,7 +152,7 @@ Route::put('/courses/{id}', function (Request $request, $id) {
     $validated = $request->validate([
         'name' => 'required|string|max:255',
         'description' => 'nullable|string',
-        'duration' => 'required|string|max:255',
+        'duration' => 'required|integer|min:1',
         'fee' => 'required|numeric|min:0',
         'difficulty' => 'required|in:Easy,Medium,Hard',
         'is_active' => 'required|boolean',

@@ -23,7 +23,7 @@
         @csrf
 
         <label>Course Name:</label>
-        <input type="text" name="name" value="{{ old('name') }}">
+        <input type="text" name="name" value="{{ old('name') }}" required>
         <br><br>
 
         <label>Description:</label>
@@ -31,15 +31,15 @@
         <br><br>
 
         <label>Duration:</label>
-        <input type="text" name="duration" value="{{ old('duration') }}">
+        <input type="number" name="duration" min="1" value="{{ old('duration') }}" required>
         <br><br>
 
         <label>Fee:</label>
-        <input type="number" name="fee" step="0.01" value="{{ old('fee') }}">
+        <input type="number" name="fee" step="0.01" min="0" value="{{ old('fee') }}" required>
         <br><br>
 
         <label>Difficulty:</label>
-        <select name="difficulty">
+        <select name="difficulty" required>
             <option value="">Select Difficulty</option>
             <option value="Easy" {{ old('difficulty') == 'Easy' ? 'selected' : '' }}>Easy</option>
             <option value="Medium" {{ old('difficulty') == 'Medium' ? 'selected' : '' }}>Medium</option>
