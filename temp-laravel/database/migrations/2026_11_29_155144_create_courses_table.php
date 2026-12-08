@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->text('description')->nullable();
-            $table->string('duration');
+            $table->integer('duration');
             $table->decimal('fee', 10, 2);
             $table->enum('difficulty', ['Easy', 'Medium', 'Hard']);
             $table->boolean('is_active')->default(true);
