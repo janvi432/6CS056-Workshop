@@ -5,13 +5,40 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreStudentRequest;
 use App\Http\Requests\UpdateStudentRequest;
 use App\Models\Student;
+use Illuminate\Http\Request;
 
 class StudentController extends Controller
 {
     public function index()
     {
-        return view('student.list', [
-            'students' => Student::all(),
+        return view('student.list');
+    }
+
+    // Workshop 5: Student Search and Pagination
+    public function data(Request $request)
+    {
+        $search = $request->input('search');
+        $page = $request->input('page', 1);
+        $perPage = 5;
+
+        $query = Student::query();
+
+        if ($search) {
+            $query->where('name', 'like', "%{$search}%");
+        }
+
+        $total = $query->count();
+
+        $students = $query
+            ->latest()
+            ->take($perPage)
+            ->skip(($page - 1) * $perPage)
+            ->get();
+
+        return response()->json([
+            'students' => $students,
+            'current_page' => (int) $page,
+            'last_page' => max(1, (int) ceil($total / $perPage)),
         ]);
     }
 
@@ -57,4 +84,3 @@ class StudentController extends Controller
             ->with('success', 'Student deleted successfully!');
     }
 }
-
